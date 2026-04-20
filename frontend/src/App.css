@@ -1,34 +1,37 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* DriftCast global layout */
+html, body, #root, .App {
+    height: 100%;
+    margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
+.App {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    min-height: 100vh;
+    background-color: hsl(var(--background));
 }
 
-.App-link {
-    color: #61dafb;
+/* Leaflet overrides for DriftCast theming */
+.leaflet-container {
+    font-family: 'DM Sans', sans-serif;
+    background: #0b1f2a;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.leaflet-popup-content-wrapper {
+    border-radius: 14px;
+    padding: 0;
+}
+.leaflet-popup-content {
+    margin: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.leaflet-control-zoom a {
+    border-radius: 10px !important;
+    color: hsl(var(--foreground)) !important;
+}
+
+.driftcast-attribution {
+    font-size: 10px;
+    color: hsl(var(--muted-foreground));
 }
