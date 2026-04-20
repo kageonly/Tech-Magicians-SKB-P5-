@@ -1,0 +1,105 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy",
+  "typography": {
+    "headings": {
+      "fontFamily": "Outfit, sans-serif",
+      "weights": ["400", "500", "700"],
+      "classes": "font-sans tracking-tight"
+    },
+    "body": {
+      "fontFamily": "DM Sans, sans-serif",
+      "weights": ["400", "500"],
+      "classes": "font-sans leading-relaxed"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3": "text-xl sm:text-2xl",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base",
+      "small": "text-sm",
+      "tiny": "text-xs uppercase tracking-[0.2em]"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500&family=Outfit:wght@400;500;700&display=swap"
+  },
+  "colors": {
+    "background": "hsl(40 33% 98%)",
+    "foreground": "hsl(20 10% 15%)",
+    "card": "hsl(0 0% 100%)",
+    "card_foreground": "hsl(20 10% 15%)",
+    "popover": "hsl(0 0% 100%)",
+    "popover_foreground": "hsl(20 10% 15%)",
+    "primary": "hsl(15 56% 62%)",
+    "primary_foreground": "hsl(0 0% 100%)",
+    "secondary": "hsl(108 10% 56%)",
+    "secondary_foreground": "hsl(0 0% 100%)",
+    "muted": "hsl(40 20% 92%)",
+    "muted_foreground": "hsl(20 10% 40%)",
+    "accent": "hsl(35 30% 90%)",
+    "accent_foreground": "hsl(20 10% 15%)",
+    "destructive": "hsl(0 60% 50%)",
+    "destructive_foreground": "hsl(0 0% 100%)",
+    "border": "hsl(40 20% 88%)",
+    "input": "hsl(40 20% 88%)",
+    "ring": "hsl(15 56% 62%)"
+  },
+  "layout": {
+    "type": "Bento Grid",
+    "spacing_scale": "generous",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12",
+    "grid_classes": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 md:gap-8",
+    "widget_spans": {
+      "header_greeting": "col-span-full",
+      "pomodoro": "col-span-1 md:col-span-4 lg:col-span-4 row-span-2",
+      "tasks": "col-span-1 md:col-span-4 lg:col-span-4 row-span-2",
+      "notes": "col-span-1 md:col-span-4 lg:col-span-4 row-span-2",
+      "weather": "col-span-1 md:col-span-4 lg:col-span-4",
+      "quote": "col-span-1 md:col-span-4 lg:col-span-4",
+      "hacker_news": "col-span-1 md:col-span-4 lg:col-span-4 row-span-2",
+      "wiki_history": "col-span-1 md:col-span-4 lg:col-span-4 row-span-2",
+      "habits_stats": "col-span-full md:col-span-8 lg:col-span-8"
+    },
+    "card_styles": "bg-card rounded-3xl border border-border p-6 md:p-8 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden relative",
+    "inner_radii": "rounded-xl"
+  },
+  "motion": {
+    "entrance": "framer-motion staggered fade-in up",
+    "hover": "transform -translate-y-1, shadow-[0_8px_30px_rgba(0,0,0,0.04)]",
+    "click": "scale-95 transition-transform"
+  },
+  "components": {
+    "buttons": "rounded-full px-6 py-2 font-medium transition-all duration-200 shadow-sm",
+    "inputs": "rounded-xl border-border bg-background/50 focus:bg-background focus:ring-2 focus:ring-primary/20",
+    "checkboxes": "rounded-full w-5 h-5 border-2 border-primary/50 text-primary focus:ring-primary/20 transition-all cursor-pointer",
+    "pomodoro_timer": "text-6xl sm:text-7xl font-light tracking-tighter text-foreground"
+  },
+  "media": {
+    "images": [
+      {
+        "category": "header_background",
+        "url": "https://images.pexels.com/photos/6789297/pexels-photo-6789297.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Abstract warm sand texture, use as a subtle overlay or accent header background with opacity-20 to opacity-40.",
+        "usage": "Use this as a decorative background for the Top Greeting/Time section to add warmth and organic feel. Ensure the text remains highly readable by using a light overlay or placing the image inside a masked element."
+      }
+    ]
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke-1.5 to stroke-2, muted colors for secondary information, primary color for active states."
+  },
+  "instructions_to_main_agent": [
+    "Inject the Google Fonts URL into public/index.html.",
+    "Update tailwind.config.js to extend the color palette matching the HSL values defined above. Specifically update --background, --foreground, --card, --primary, --secondary, etc., in your index.css.",
+    "Build the dashboard using a bento grid layout as defined in layout.widget_spans (e.g., 12 column grid on desktop).",
+    "Ensure all interactive elements (buttons, inputs, task items, habit checkboxes) have a descriptive data-testid attribute.",
+    "Make the Pomodoro timer central and large using light font weight.",
+    "For the Weather widget, fetch real data from Open-Meteo API using browser geolocation.",
+    "Use MongoDB for Tasks, Notes, and Habits CRUD operations.",
+    "Apply 'generous' padding (p-6, p-8) inside the cards (widgets) so the dashboard feels airy and calm.",
+    "Apply subtle hover lifts to the bento cards as specified in card_styles.",
+    "Keep borders very subtle (border-border with light contrast) and avoid heavy shadows to maintain the calm aesthetic.",
+    "Use pure HTML + Tailwind for structural layouts, but utilize custom Shadcn components where logical for inputs, checkboxes, and dialogs.",
+    "Ensure responsive design: Stack gracefully to 1 column on mobile, 2 columns (md:grid-cols-8) on tablet, and 3-4 columns (lg:grid-cols-12) on desktop."
+  ]
+}
