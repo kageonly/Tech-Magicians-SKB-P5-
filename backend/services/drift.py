@@ -355,6 +355,7 @@ def score_trajectory(mean_path: List[Dict], ensemble: List[List[Dict]], zones: L
             "score": score,
             "priority": priority,
             "bbox": [z["lat_min"], z["lon_min"], z["lat_max"], z["lon_max"]],
+            "contact": z.get("contact"),
         })
     results.sort(key=lambda x: x["score"], reverse=True)
     return results

@@ -66,6 +66,7 @@ class Zone(BaseModel):
     lon_max: float
     weight: int
     category: str
+    contact: Optional[dict] = None
 
 
 class SimulateRequest(BaseModel):
